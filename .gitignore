@@ -1,0 +1,109 @@
+# --- Entornos virtuales ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Caché de Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- Archivos temporales y del sistema ---
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Imágenes del dataset (se conserva solo la estructura) ---
+dataset/buenas/*
+!dataset/buenas/.gitkeep
+dataset/malas/*
+!dataset/malas/.gitkeep
+
+# --- Metadatos y divisiones del dataset (pueden contener información privada) ---
+dataset/metadata/*
+!dataset/metadata/.gitkeep
+dataset/splits/*
+!dataset/splits/.gitkeep
+
+# --- Reportes generados ---
+reports/dataset/*
+!reports/dataset/.gitkeep
+# Reportes de la arquitectura (Fase 5): se versionan el resumen y el JSON
+reports/model/*
+!reports/model/.gitkeep
+!reports/model/model_summary.txt
+!reports/model/model_architecture.json
+# Experimentos de entrenamiento (Fase 6): modelos, checkpoints, TensorBoard,
+# predicciones con rutas de imágenes y galerías de errores. Nada se sube.
+experiments/*
+!experiments/.gitkeep
+
+# Predicciones operativas y lotes (Fase 7): rutas locales y decisiones sobre
+# fotos posiblemente industriales. Benchmarks: dependen de cada computadora.
+reports/predictions/
+reports/benchmark/
+
+# --- Capturas de prueba de la cámara (Fase 3) ---
+captures/*
+!captures/.gitkeep
+
+# --- Modelos neuronales y artefactos de entrenamiento ---
+models/*
+!models/.gitkeep
+!models/metadata.json
+# Resúmenes pequeños del modelo promovido (texto, sin pesos)
+!models/class_mapping.json
+!models/evaluation_summary.json
+*.h5
+*.hdf5
+*.keras
+*.tflite
+*.onnx
+*.pb
+*.ckpt*
+logs/
+
+# --- Configuración local sensible ---
+.env
+.env.*
+*.local.json
+secrets.*
+
+# Inspección en tiempo real (Fase 8): sesiones, calibración del fondo,
+# evidencias y videos de prueba (pueden mostrar fotos industriales o personas).
+sessions/
+evidence/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wmv
+
+# Aplicación web (Fase 9)
+# Dependencias y compilación del frontend (se regeneran con npm install / npm run build)
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+npm-debug.log*
+# Certificados HTTPS locales y claves privadas: NUNCA se suben
+certs/
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+*.mobileconfig
+# Imágenes recibidas del celular, si alguna vez se activa su guardado manual
+uploads/
+# Reportes privados de pruebas en dispositivo
+reports/web/
